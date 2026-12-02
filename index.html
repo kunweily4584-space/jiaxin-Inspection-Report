@@ -153,6 +153,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.55}
 .pkg .it{position:relative;border:3px solid transparent;border-radius:10px;overflow:hidden;cursor:pointer;background:#eef2f4;padding:0}
 .pkg .it img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
 .pkg .it.pn{border-color:var(--o)}
+.pkg .it.kc{outline:3px solid var(--b);outline-offset:2px}
 .pkg .it .b{position:absolute;left:4px;top:4px;background:var(--o);color:#fff;font-size:11px;font-weight:700;border-radius:5px;padding:0 6px}
 .pkg .it .g{position:absolute;left:4px;top:4px;background:rgba(0,0,0,.5);color:#fff;font-size:10px;border-radius:5px;padding:0 5px}
 .pkg .it .tm{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.55);color:#fff;font-size:10px;border-radius:4px;padding:0 4px}
@@ -162,10 +163,12 @@ textarea{min-height:90px;resize:vertical;line-height:1.55}
 .pms{flex:none;border-top:1px solid var(--line);padding:0 12px 10px;background:#fafcfd;height:var(--pmh,210px);display:flex;flex-direction:column;position:relative}
 .pmgrip{height:12px;cursor:ns-resize;display:flex;align-items:center;justify-content:center;flex:none;touch-action:none}.pmgrip:before{content:'';width:44px;height:4px;border-radius:3px;background:#c3d2d9}
 #pmstrip{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--psz,120px),1fr));gap:8px;align-content:start}
-#pmstrip .ps,#pmstrip .ps .th{width:100%}#pmstrip .ps .th{height:auto;aspect-ratio:3/4}
+#pmstrip .ps,#pmstrip .ps .th{width:100%}
+#pmstrip .ps.sug .th{outline:3px dashed var(--o);outline-offset:-3px}
+#pmstrip .ps .sg{position:absolute;left:4px;top:4px;z-index:2;background:var(--o);color:#fff;font-size:11px;font-weight:700;border-radius:5px;padding:0 6px;pointer-events:none}#pmstrip .ps .th{height:auto;aspect-ratio:3/4}
 .pmsl{font-size:12px;color:var(--mu);margin-bottom:6px}
 .pmhov{position:fixed;z-index:99;pointer-events:none;display:none;background:#000;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.4);overflow:hidden}
-.pmhov img{display:block;max-width:520px;max-height:420px}
+.pmhov img{display:block;max-width:min(560px,45vw);max-height:min(560px,70vh)}
 .inspool{position:sticky;top:56px;z-index:5}
 @media(min-width:1100px){.inspool{top:76px}}
 .pm{position:fixed;inset:0;background:rgba(10,20,25,.82);z-index:90;display:none;align-items:center;justify-content:center;padding:0}
@@ -278,7 +281,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.55}
 <section class="view" id="v2"></section>
 <section class="view" id="v3"></section>
 </main>
-<aside id="side"><div class="sh"><b>即時預覽</b><div class="seg2" id="lvk"><button class="on" data-k="mobile">手機</button><button data-k="paper">紙本</button></div><span id="lvs"></span><button class="btn s" id="rf" title="重新整理">↻</button></div><div class="phone" id="lvf"><iframe id="live" title="預覽"></iframe></div><div class="row" id="lvp" style="margin-top:8px;display:none"><button class="btn s p" id="prt">列印／存 PDF</button><span class="hint" style="margin:0">A4 直式，可直接印出</span></div></aside>
+<aside id="side"><div class="sh"><b>即時預覽</b><div class="seg2" id="lvk"><button class="on" data-k="mobile">手機</button><button data-k="paper">紙本</button></div><span id="lvs"></span><button class="btn s p" id="rf" title="立即更新預覽">↻ 立即更新</button></div><div class="phone" id="lvf"><iframe id="live" title="預覽"></iframe></div><div class="row" id="lvp" style="margin-top:8px;display:none"><button class="btn s p" id="prt">列印／存 PDF</button><span class="hint" style="margin:0">A4 直式，可直接印出</span></div></aside>
 </div>
 <div class="drop" id="dropmask">放開以加入照片</div>
 <div class="imp" id="impov"><div class="impb"><b id="impt">匯入中…</b><div class="impbar"><i id="impi"></i></div><div id="impm" class="hint"></div><div id="impx" style="margin-top:10px;display:none"><button class="btn p" onclick="$('#impov').classList.remove('on')">好</button></div></div></div>
@@ -289,7 +292,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.55}
  <div class="pkg igrid2" id="ppg"></div></div></div>
 <div class="pm" id="pk"><div class="pmb">
  <div class="pmh"><b id="pkt"></b><label class="ck">大小 <input type="range" class="psz" min="90" max="300" step="10"></label><button class="btn s p" id="pkx">完成</button></div>
- <div class="pktip">依拍攝時間排列。<b>點一下＝設為全景／取消全景</b>。橘框＝全景，後面接著的照片會自動歸到這張全景這一組。</div>
+ <div class="pktip">依拍攝時間排列。<b>點一下＝設為全景／取消全景</b>。橘框＝全景，後面接著的照片會自動歸到這張全景這一組。<span class="dsk">　鍵盤：←→↑↓ 移動（自動放大預覽）、<b>空白鍵</b> 設為／取消全景、Enter 完成。</span></div>
  <div class="pkg" id="pkg"></div></div></div>
 <div class="pm" id="pm"><div class="pmb">
  <div class="pmh"><b id="pmt"></b><span class="pmnav"><button id="pmprev">◀</button><span id="pmpos"></span><button id="pmnxp">下一張全景 ▶</button></span><button class="btn s" id="pmdem">改為一般照片</button><button class="btn s d" id="pmdel">刪除此全景</button><button class="btn s p" id="pmx">完成</button></div>
@@ -299,10 +302,10 @@ textarea{min-height:90px;resize:vertical;line-height:1.55}
   <div class="pmiw"><div class="pw" id="pmw"></div></div></div>
   <div class="pml"><div class="pmtip" id="pmtip"></div><div id="pml"></div></div></div>
  <div class="pms" id="pms"><div class="pmgrip" id="pmgrip" title="拖曳調整高度"></div><div class="pmsl"><label class="ck" style="float:right">大小 <input type="range" class="psz" min="90" max="300" step="10"></label><span class="seg3" id="pmsrc"></span><span>點照片＝加入／移除目前缺失的細節（可多張）<span class="dsk">・游標停留可放大</span></span></div><div id="pmstrip"></div></div>
- <div class="pmhov" id="pmhov"><img></div>
 </div></div>
 <div class="ov" id="ov"><div class="oh"><b>報告預覽</b><button class="btn s" id="ovd">下載</button><button class="btn s" id="ovx">關閉</button></div><iframe id="ifr"></iframe></div>
 <div class="toast" id="toast"></div>
+<div class="pmhov" id="pmhov"><img></div>
 <input type="file" id="fp" accept="image/*" hidden><input type="file" id="fpm" accept="image/*" multiple hidden>
 
 <script>
@@ -343,7 +346,7 @@ function undo(){if(HIST.length<2){toast('沒有可以復原的動作');return}HI
  if(PM){const sp=S.spaces[PM.si];if(!sp||!sp.panos.some(p=>p.id===PM.pid)){$('#pm').classList.remove('on');PM=null;document.body.style.overflow=''}else rPM()}
  if(PK!=null){if(S.spaces[PK])rPK();else $('#pkx').click()}toast('已復原');updUndo()}
 function save(txt){histPush(txt);_save()}
-function _save(){clearTimeout(lt);lt=setTimeout(refreshLive,1200);clearTimeout(st);$('#sv').textContent='儲存中…';st=setTimeout(()=>{if(!db){$('#sv').textContent='';return}const t=db.transaction('p','readwrite');t.objectStore('p').put(S,'cur');t.oncomplete=()=>$('#sv').textContent='已自動儲存';},500)}
+function _save(){clearTimeout(lt);lt=setTimeout(refreshLive,10000);if(DESK.matches)$('#lvs').textContent='有變更・10 秒後自動更新';clearTimeout(st);$('#sv').textContent='儲存中…';st=setTimeout(()=>{if(!db){$('#sv').textContent='';return}const t=db.transaction('p','readwrite');t.objectStore('p').put(S,'cur');t.oncomplete=()=>$('#sv').textContent='已自動儲存';},500)}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
 
 /* ================= 圖片處理 ================= */
@@ -386,7 +389,7 @@ async function importFiles(list){
  if(!imgs.length){prog('沒有找到照片',0,'請確認拖進來的是案場資料夾或 ZIP。');$('#impx').style.display='block';return}
  const groups={};const tasks=[];
  imgs.forEach(x=>{const c=catOf(x.path);if(c.k==='skip')return;tasks.push({...x,c})});
- const res=[];let i=0;for(const tk of tasks){prog(`處理照片 ${++i}/${tasks.length}`,i/tasks.length);const p=await toPhoto(tk.file);if(p)res.push({p,c:tk.c})}
+ const res=[];let i=0;for(const tk of tasks){prog(`處理照片 ${++i}/${tasks.length}`,i/tasks.length);const p=await toPhoto(tk.file);if(p)p.path=tk.path;if(p)res.push({p,c:tk.c})}
  res.sort((a,b)=>a.p.t-b.p.t||a.p.name.localeCompare(b.p.name));
  const sum={},made=[];
  res.forEach(({p,c})=>{
@@ -582,7 +585,10 @@ document.querySelectorAll('.psz').forEach(x=>x.oninput=()=>setPSZ(+x.value));set
 let PP=null,PSORT='ta',PUNUSED=false;try{PSORT=localStorage.getItem('jx-psort')||'ta'}catch(_){}
 function openPicker(o){PP={...o,sel:[]};$('#ppsort').querySelector('[value=grp]').disabled=!o.space;if(PSORT==='grp'&&!o.space)PSORT='ta';$('#ppt').textContent=o.title;$('#pptip').textContent=o.tip||'';$('#ppok').hidden=!o.multi;$('#ppup').hidden=!o.onUpload;$('#pp').classList.add('on');document.body.style.overflow='hidden';rPP()}
 function closePP(){$('#pp').classList.remove('on');$('#pmhov').style.display='none';if(!PM&&PK==null)document.body.style.overflow='';PP=null}
-function hoverZoom(el,src){el.onmouseenter=()=>{if(!DESK.matches)return;const hv=$('#pmhov');hv.querySelector('img').src=src;hv.style.display='block';const r=el.getBoundingClientRect();const left=r.right+10+530<innerWidth?r.right+10:Math.max(10,r.left-540);hv.style.left=left+'px';hv.style.top=Math.max(10,Math.min(innerHeight-440,r.top-60))+'px'};el.onmouseleave=()=>$('#pmhov').style.display='none'}
+function showZoom(el,src){const hv=$('#pmhov'),im=hv.querySelector('img');im.src=src;hv.style.display='block';hv.style.visibility='hidden';
+ const place=()=>{const r=el.getBoundingClientRect(),W=hv.offsetWidth,H=hv.offsetHeight;let left=r.right+12+W<innerWidth-8?r.right+12:r.left-12-W;if(left<8)left=Math.max(8,Math.min(innerWidth-W-8,r.left));hv.style.left=left+'px';hv.style.top=Math.max(8,Math.min(innerHeight-H-8,r.top+r.height/2-H/2))+'px';hv.style.visibility='visible'};
+ if(im.complete)place();else im.onload=place}
+function hoverZoom(el,src){el.onmouseenter=()=>{if(!matchMedia('(hover:hover)').matches)return;showZoom(el,src)};el.onmouseleave=()=>{$('#pmhov').style.display='none'}}
 function sortPh(L,mode){const T=x=>x.t||0;const c=L.slice();if(mode==='td')c.sort((a,b)=>T(b)-T(a));else if(mode==='fn')c.sort((a,b)=>(a.name||'').localeCompare(b.name||'',undefined,{numeric:true}));else c.sort((a,b)=>T(a)-T(b));return c}
 function rPP(){const sp=PP.used||PP.space;let base=PP.photos;if(PUNUSED&&sp)base=base.filter(p=>!photoUse(sp,p).length||PP.sel.includes(p.id));
  let L,secs=null;
@@ -607,14 +613,25 @@ function pickPanoFor(si,di){const sp=S.spaces[si],d=sp.defects[di];sortP(sp);
   onUpload:()=>pickImage(img=>{const p={id:uid(),...img};sp.panos.push(p);save();openPM(si,p.id,di)})})}
 
 /* ================= 挑全景（人工） ================= */
-let PK=null;
-function openPK(si){PK=si;$('#pk').classList.add('on');document.body.style.overflow='hidden';rPK()}
-function rPK(){const sp=S.spaces[PK];sortP(sp);const all=[...sp.panos.map(p=>({p,pn:1})),...sp.photos.map(p=>({p,pn:0}))].sort((a,b)=>(a.p.t||0)-(b.p.t||0));
+let PK=null,PKC=0;
+function openPK(si){PK=si;PKC=0;$('#pk').classList.add('on');document.body.style.overflow='hidden';rPK()}
+function rPK(keep){const sp=S.spaces[PK];sortP(sp);const g0=$('#pkg').scrollTop;const all=[...sp.panos.map(p=>({p,pn:1})),...sp.photos.map(p=>({p,pn:0}))].sort((a,b)=>(a.p.t||0)-(b.p.t||0));
  $('#pkt').textContent=`${sp.name}・挑全景（目前 ${sp.panos.length} 張）`;let k=0,gi=0;
- $('#pkg').innerHTML=all.map(({p,pn})=>{if(pn){k++;gi=0}else gi++;return `<button class="it ${pn?'pn':''}" data-pk2="${p.id}"><img src="${p.src}" loading="lazy">${pn?`<span class="b">全景 ${k}</span>`:(k?`<span class="g">組${k}・${gi}</span>`:'')}<span class="tm">${p.t?new Date(p.t).toTimeString().slice(0,5):''}</span></button>`}).join('');
- $('#pkg').querySelectorAll('[data-pk2]').forEach(e=>e.onclick=()=>{const id=e.dataset.pk2;if(sp.panos.some(p=>p.id===id)){const i=sp.panos.findIndex(p=>p.id===id);const[p]=sp.panos.splice(i,1);sp.photos.push(p);dropPano(sp,id)}else promote(sp,id);sortP(sp);save();rPK()})}
+ $('#pkg').innerHTML=all.map(({p,pn})=>{if(pn){k++;gi=0}else gi++;return `<button class="it ${pn?'pn':''}" data-pk2="${p.id}" data-ix="${all.findIndex(x=>x.p===p)}"><img src="${p.src}" loading="lazy">${pn?`<span class="b">全景 ${k}</span>`:(k?`<span class="g">組${k}・${gi}</span>`:'')}<span class="tm">${p.t?new Date(p.t).toTimeString().slice(0,5):''}</span></button>`}).join('');
+ $('#pkg').querySelectorAll('[data-pk2]').forEach(e=>{const ph=sp.panos.concat(sp.photos).find(x=>x.id===e.dataset.pk2);if(ph)hoverZoom(e,ph.src)});
+ $('#pkg').querySelectorAll('[data-pk2]').forEach(e=>e.onclick=()=>{PKC=+e.dataset.ix;pkToggle(e.dataset.pk2)});
+ $('#pkg').scrollTop=g0;pkCursor(false)}
+function pkToggle(id){const sp=S.spaces[PK];if(sp.panos.some(p=>p.id===id)){const i=sp.panos.findIndex(p=>p.id===id);const[p]=sp.panos.splice(i,1);sp.photos.push(p);dropPano(sp,id)}else promote(sp,id);sortP(sp);save();rPK()}
+function pkCursor(scroll){const els=[...$('#pkg').querySelectorAll('[data-pk2]')];if(!els.length)return;PKC=Math.max(0,Math.min(els.length-1,PKC));els.forEach((e,i)=>e.classList.toggle('kc',i===PKC));const el=els[PKC];
+ if(scroll){const g=$('#pkg'),a=el.getBoundingClientRect(),b=g.getBoundingClientRect();if(a.top<b.top+8)g.scrollTop+=a.top-b.top-8;else if(a.bottom>b.bottom-8)g.scrollTop+=a.bottom-b.bottom+8;
+  const sp=S.spaces[PK],ph=sp.panos.concat(sp.photos).find(x=>x.id===el.dataset.pk2);if(ph)showZoom(el,ph.src)}}
+addEventListener('keydown',e=>{if(PK==null||PP||/TEXTAREA|INPUT|SELECT/.test(document.activeElement.tagName))return;const els=[...$('#pkg').querySelectorAll('[data-pk2]')];if(!els.length)return;
+ const cols=Math.max(1,Math.round($('#pkg').clientWidth/(els[0].offsetWidth+10)));let d=0;
+ if(e.key==='ArrowRight')d=1;else if(e.key==='ArrowLeft')d=-1;else if(e.key==='ArrowDown')d=cols;else if(e.key==='ArrowUp')d=-cols;
+ else if(e.key===' '){e.preventDefault();pkToggle(els[PKC].dataset.pk2);setTimeout(()=>pkCursor(true),0);return}else if(e.key==='Enter'){e.preventDefault();$('#pkx').click();return}else return;
+ e.preventDefault();PKC+=d;pkCursor(true)});
 function dropPano(sp,id){sp.defects.forEach(d=>{d.locs.forEach(l=>{if(l.pano===id){l.pano=null;l.marks=[]}});pruneLocs(d)})}
-$('#pkx').onclick=()=>{$('#pk').classList.remove('on');document.body.style.overflow='';PK=null;rDef()};
+$('#pkx').onclick=()=>{$('#pmhov').style.display='none';$('#pk').classList.remove('on');document.body.style.overflow='';PK=null;rDef()};
 
 /* ================= 全景編輯：圈選／框選／裁切／選細節 ================= */
 let PM=null;
@@ -630,7 +647,7 @@ function rPM(){const sp=S.spaces[PM.si],p=sp.panos.find(x=>x.id===PM.pid);if(!p)
  const toolTip={c:'點一下＝圓圈，拖曳＝橢圓',r:'拖曳畫出方框',k:'拖曳選出要保留的範圍，再按「套用裁切」'}[PM.tool];
  const cl=cur?locFor(cur,PM.pid):null,ci=cl?cur.locs.indexOf(cl):cur?cur.locs.filter(l=>l.pano).length:0;
  $('#pmtip').innerHTML=sp.defects.length?(cur?`目前：<b>${codeOf(PM.si,PM.sel)} ${esc(cur.text)}</b>${cur.locs.filter(l=>l.pano).length>1||(!cl&&hasPos(cur))?`<span class="lc">共 ${cur.locs.filter(l=>l.pano).length+(cl?0:1)} 個位置</span>`:''}<br>
-  <span class="lnm">這張是 <input id="pmln" value="${esc(cl?cl.label:'')}" placeholder="${esc('位置 '+(CIR[ci]||ci+1))}">（可改名，例：左側牆）</span><br>${cl&&cl.marks.length?`✓ 已標 ${cl.marks.length} 處`:'① 在全景上標出位置'}　${cl&&cl.dets.length?`✓ 細節 ${cl.dets.length} 張`:'② 在下方照片點選細節（可多張）'}<br><small style="color:var(--mu)">${toolTip}</small>`:'從清單選一項缺失'):'這個空間還沒有缺失項目';
+  <span class="lnm">這張是 <input id="pmln" value="${esc(cl?cl.label:'')}" placeholder="${esc('位置 '+(CIR[ci]||ci+1))}">（可改名，例：左側牆）</span><br>${cl&&cl.marks.length?`✓ 已標 ${cl.marks.length} 處`:'① 在全景上標出位置'}　${cl&&cl.dets.length?`✓ 細節 ${cl.dets.length} 張`:'② 在下方照片點選細節（可多張）'}<br><small style="color:var(--mu)">${toolTip}${DESK.matches?'　｜　按 <b>1／2／3</b> 加入建議照片，<b>Enter</b> 下一項':''}</small>`:'從清單選一項缺失'):'這個空間還沒有缺失項目';
  const ln=$('#pmln');if(ln)ln.oninput=()=>{const l=ensureLoc(cur,PM.pid);l.label=ln.value.trim();save(1)};
  $('#pmw').innerHTML=`<img src="${p.src}" draggable="false">${marksSVG(spMarks(sp,PM.si,p.id,PM.sel))}<svg class="mks tmp" id="pmtmp" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>`;
  if(PM.crop)drawTmp();
@@ -640,15 +657,19 @@ function rPM(){const sp=S.spaces[PM.si],p=sp.panos.find(x=>x.id===PM.pid);if(!p)
  const grp=groupOf(sp,p.id);const pool=PM.src==='ins'?S.insPool:PM.src==='grp'?grp:sortPh(sp.photos,PSORT==='grp'?'ta':PSORT);
  $('#pmsrc').innerHTML=`<button class="${PM.src==='grp'?'on':''}" data-src="grp">本組照片 ${grp.length}</button><button class="${PM.src==='sp'?'on':''}" data-src="sp">整個空間 ${sp.photos.length}</button><button class="${PM.src==='ins'?'on':''}" data-src="ins">儀器照片 ${S.insPool.length}</button>`;
  $('#pmsrc').querySelectorAll('[data-src]').forEach(b=>b.onclick=()=>{PM.src=b.dataset.src;rPM()});
- $('#pmstrip').innerHTML=pool.length?pool.map(ph=>{const u=photoUse(sp,ph);const tm=ph.t?new Date(ph.t).toTimeString().slice(0,5):'';return `<div class="ps ${u.length?'used':''} ${cl&&cl.dets.some(x=>x.id===ph.id)?'sel':''}" data-ph="${ph.id}"><button class="th">${ph.from?`<span>${esc(ph.from)}</span>`:''}<img src="${ph.src}" loading="lazy"></button>${u.length?`<span class="bd">${u.map(i=>codeOf(PM.si,i)).join(' ')}</span>`:''}<span class="tm">${tm}</span></div>`}).join(''):(PM.src==='grp'?'<span class="hint">這張全景後面沒有接照片（可能這面沒有缺失），可切到「整個空間」</span>':'<span class="hint">沒有照片，可用清單右邊的「＋」從電腦加</span>');
+ const usedIn=ph=>photoUse(sp,ph).length>0;let sug=[];const skey=`${PM.sel}|${PM.pid}|${PM.src}`;
+ if(PM.sugKey===skey&&PM.sug)sug=PM.sug.filter(id=>pool.some(p=>p.id===id));
+ else if(cur&&PM.src!=='ins'){let last=-1;pool.forEach((ph,i)=>{if(usedIn(ph))last=i});for(let i=last+1;i<pool.length&&sug.length<3;i++)if(!usedIn(pool[i]))sug.push(pool[i].id);if(!sug.length)for(let i=0;i<pool.length&&sug.length<3;i++)if(!usedIn(pool[i]))sug.push(pool[i].id)}
+ PM.sug=sug;PM.sugKey=skey;
+ $('#pmstrip').innerHTML=pool.length?pool.map(ph=>{const u=photoUse(sp,ph);const si2=sug.indexOf(ph.id);const tm=ph.t?new Date(ph.t).toTimeString().slice(0,5):'';return `<div class="ps ${u.length?'used':''} ${cl&&cl.dets.some(x=>x.id===ph.id)?'sel':''} ${si2>=0?'sug':''}" data-ph="${ph.id}">${si2>=0?`<span class="sg">建議 ${si2+1}</span>`:''}<button class="th">${ph.from?`<span>${esc(ph.from)}</span>`:''}<img src="${ph.src}" loading="lazy"></button>${u.length?`<span class="bd">${u.map(i=>codeOf(PM.si,i)).join(' ')}</span>`:''}<span class="tm">${tm}</span></div>`}).join(''):(PM.src==='grp'?'<span class="hint">這張全景後面沒有接照片（可能這面沒有缺失），可切到「整個空間」</span>':'<span class="hint">沒有照片，可用清單右邊的「＋」從電腦加</span>');
  $('#pmstrip').querySelectorAll('[data-ph]').forEach(e=>{const ph=pool.find(x=>x.id===e.dataset.ph);
   e.onclick=()=>{const d=sp.defects[PM.sel];if(!d)return;const l=ensureLoc(d,PM.pid);const j=l.dets.findIndex(x=>x.id===ph.id);if(j>=0)l.dets.splice(j,1);else l.dets.push(ph);pruneLocs(d);lastCode=codeOf(PM.si,PM.sel);save();rPM()};
-  e.onmouseenter=()=>{if(!DESK.matches)return;const hv=$('#pmhov');hv.querySelector('img').src=ph.src;hv.style.display='block';const r=e.getBoundingClientRect();hv.style.left=Math.min(innerWidth-540,Math.max(10,r.left-200))+'px';hv.style.top=Math.max(10,r.top-440)+'px'};
-  e.onmouseleave=()=>$('#pmhov').style.display='none'});
+  hoverZoom(e,ph.src);});
  $('#pml').querySelectorAll('[data-pr]').forEach(e=>e.onclick=ev=>{if(ev.target.closest('[data-pdt],[data-rmd],[data-prm]'))return;PM.sel=+e.dataset.pr;rPM()});
  $('#pml').querySelectorAll('[data-rmd]').forEach(e=>e.onclick=()=>{const[i,j]=e.dataset.rmd.split(':').map(Number);const d=sp.defects[i],l=locFor(d,p.id);if(l){l.dets.splice(j,1);pruneLocs(d)}save();rPM()});
  $('#pml').querySelectorAll('[data-prm]').forEach(e=>e.onclick=()=>{const d=sp.defects[+e.dataset.prm];d.locs=d.locs.filter(l=>l.pano!==p.id);save();rPM()});
  $('#pml').querySelectorAll('[data-pdt]').forEach(e=>e.onclick=()=>{const i=+e.dataset.pdt;pickImages(img=>{ensureLoc(sp.defects[i],p.id).dets.push({id:uid(),...img});save();rPM()})});
+ if(sug.length){const st=$('#pmstrip'),fe=st.querySelector(`[data-ph="${sug[0]}"]`);if(fe){const a=fe.getBoundingClientRect(),b=st.getBoundingClientRect();if(a.top<b.top||a.bottom>b.bottom)st.scrollTop+=a.top-b.top-8}}
  const sl=$('#pml .pr.sel'),pl=$('.pml');if(sl&&pl){const a=sl.getBoundingClientRect(),b=pl.getBoundingClientRect();if(a.top<b.top)pl.scrollTop+=a.top-b.top-8;else if(a.bottom>b.bottom)pl.scrollTop+=a.bottom-b.bottom+8}}
 /* 拖曳繪製 */
 let DR=null;
@@ -701,6 +722,7 @@ addEventListener('keydown',e=>{if(!PM&&(e.ctrlKey||e.metaKey)&&e.key==='z'&&!/TE
  else if(e.key==='ArrowDown'||e.key==='Enter'){PM.sel=Math.min(n-1,PM.sel+1);rPM();e.preventDefault()}
  else if(e.key==='ArrowUp'){PM.sel=Math.max(0,PM.sel-1);rPM();e.preventDefault()}
  else if((e.ctrlKey||e.metaKey)&&e.key==='z'){undo();e.preventDefault()}
+ else if(/^[1-3]$/.test(e.key)&&PM.sug&&PM.sug[+e.key-1]){const el=$(`#pmstrip [data-ph="${PM.sug[+e.key-1]}"]`);if(el)el.click();e.preventDefault()}
  else if(e.key==='c'||e.key==='o'){PM.tool='c';rPM()}else if(e.key==='r'||e.key==='b'){PM.tool='r';rPM()}else if(e.key==='x'){PM.tool='k';rPM()}});
 
 
@@ -760,8 +782,7 @@ function rIns(){
   V.querySelectorAll('[data-ip]').forEach(e=>{const p=S.insPool.find(x=>x.id===e.dataset.ip);
    e.onclick=()=>{const it=S.ins[insCur];S.ins.forEach(x=>{if(x!==it&&x.photo&&x.photo.id===p.id)x.photo=null});it.photo=p;delete it.na;insLast=p;insNext();insFollow=true;
     $('#pmhov').style.display='none';save();rIns();scrollGrid()};
-   e.onmouseenter=()=>{if(!DESK.matches)return;const hv=$('#pmhov');hv.querySelector('img').src=p.src;hv.style.display='block';const r=e.getBoundingClientRect();const left=r.right+10+520<innerWidth?r.right+10:Math.max(10,r.left-530);hv.style.left=left+'px';hv.style.top=Math.max(10,Math.min(innerHeight-430,r.top-100))+'px'};
-   e.onmouseleave=()=>$('#pmhov').style.display='none';
+   hoverZoom(e,p.src);
    e.oncontextmenu=ev=>{ev.preventDefault();preview('儀器照片',p.src,[])}});
 }
 let insLast=null;
@@ -835,7 +856,7 @@ const COVER="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAbgBuAAD/2wBDAAYEBAUEBAYF
 /* ================= 共用 ================= */
 function go(v){view=v;document.querySelectorAll('.view').forEach((e,i)=>e.classList.toggle('on',i===v));document.querySelectorAll('#tabs button').forEach((e,i)=>e.classList.toggle('on',i===v));if(v===3)rOut();if(v===2){insFollow=true;rIns();scrollGrid()}scrollTo(0,0)}
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(+b.dataset.v));
-$('#rf').onclick=()=>refreshLive(true);
+$('#rf').onclick=()=>{clearTimeout(lt);refreshLive(true)};
 $('#undo').onclick=undo;
 document.querySelectorAll('#lvk button').forEach(b=>b.onclick=()=>{LVK=b.dataset.k;document.querySelectorAll('#lvk button').forEach(x=>x.classList.toggle('on',x===b));$('#lvf').classList.toggle('paper',LVK==='paper');$('#lvp').style.display=LVK==='paper'?'flex':'none';refreshLive(true)});
 function printPaper(){const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);
